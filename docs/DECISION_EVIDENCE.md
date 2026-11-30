@@ -2,7 +2,9 @@
 
 This page is the evidence layer for the Live Wire Listing Studio case study. It connects each product claim to something a reviewer can inspect. For a redacted account of observed Production outcomes, see [Production Validation](PRODUCTION_VALIDATION.md); for intelligence routing, see [Cost Control v1](COST_CONTROL_V1.md).
 
+
 ## The workflow changed because of observed use
+
 
 ```mermaid
 flowchart TB
@@ -21,7 +23,9 @@ flowchart TB
     end
 ```
 
+
 ## Decision evidence map
+
 
 | What a reviewer should conclude | Observable evidence | Where to inspect it |
 |---|---|---|
@@ -34,7 +38,9 @@ flowchart TB
 | The system moved beyond a mockup | Three final private reconciliation reports record 148 aggregate `LIVE_RECONCILED` results, with raw reports kept out of the public repository | `docs/PRODUCTION_VALIDATION.md` |
 | Claims are kept honest | Commercial productization and measured unit economics are labeled as future work rather than implied as complete | `README.md`, `docs/COST_CONTROL_V1.md`, `docs/ARCHITECTURE.md` |
 
+
 ## Product evolution visible in the commit history
+
 
 | Stage | Representative commit | What changed |
 |---|---|---|
@@ -48,32 +54,4 @@ flowchart TB
 | Cross-session resilience | `86fe720` | Durable workspace recovery |
 | Usability correction | `25c1017` | One explicit next action per listing |
 
-## Screenshot sequence for the public repository
-
-Capture these after the next Production canary so the screenshots show real, coherent state:
-
-1. Mixed photograph batch with proposed item boundaries and visible thumbnails.
-2. Evidence review showing observed, inferred, and seller-confirmed facts.
-3. **Next eBay action: Prepare for eBay**, including one genuine exception.
-4. Prepared item with category-specific condition and item specifics.
-5. Unpublished Production offer with photographs and preflight results.
-6. Exact fee-and-manifest approval immediately before publication.
-7. Reconciled live listing state—without exposing private credentials or customer data.
-
-## Canary scorecard
-
-The next run should publish its results here rather than relying on adjectives.
-
-| Measure | Result |
-|---|---|
-| Items attempted | _Not measured yet_ |
-| Items prepared without intervention | _Not measured yet_ |
-| Exceptions requiring seller input | _Not measured yet_ |
-| Median preparation time per item | _Not measured yet_ |
-| Draft creation failures | _Not measured yet_ |
-| Preflight failures | _Not measured yet_ |
-| Duplicate offers or listings | _Not measured yet_ |
-| Listings published as intended | _Not measured yet_ |
-| Post-publication corrections required | _Not measured yet_ |
-
-This scorecard is intentionally blank until observed Production results exist.
+For completed release outcomes, see the [production validation summary](PRODUCTION_VALIDATION.md).
