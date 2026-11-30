@@ -1,77 +1,38 @@
 # Live Wire Listing Studio
 
-An evidence-first workflow for turning mixed batches of antique and vintage-item photographs into reviewable, category-ready eBay listings.
+I built Live Wire Listing Studio for my antiques business to turn mixed batches of photos into reviewable eBay listings. It groups photos, drafts listings from available evidence, checks eBay’s category requirements, and verifies what went live after I approve publication.
 
-Live Wire was designed around a practical seller problem: a listing is not just prose. It requires correct photo grouping, supported facts, marketplace-specific fields, shipping and policy decisions, and a final publication decision. The Studio automates repeatable work, preserves evidence, and surfaces only the decisions that need a person.
+**Production results:** Three batches produced 148 live eBay listings, all reconciled against approved records, with zero recorded final exceptions. [Read the production validation summary](docs/PRODUCTION_VALIDATION.md).
+
+**My role:** I owned the workflow design, acceptance criteria, sandbox and production testing, and release decisions. I worked with Codex on implementation. Live testing showed that the interface made sellers step through eBay’s internal process, so I redesigned it around one visible next action while keeping the approval checks in place. [Read the product case study](docs/PRODUCT_CASE_STUDY.md).
 
 ## What it does
 
-1. Groups related photos into proposed items while keeping thumbnails visible.
-2. Captures seller-confirmed facts separately from generated copy.
-3. Generates structured titles, descriptions, and item specifics.
-4. Resolves an eBay leaf category, then pulls allowed conditions and required specifics.
-5. Creates an unpublished offer, validates its remote state, and prepares an immutable approval manifest.
-6. Publishes only after a final human approval, then reconciles the live listing.
-
-```mermaid
-flowchart LR
-  A[Photos] --> B[Group and review]
-  B --> C[Generate supported facts and copy]
-  C --> D[Find eBay category]
-  D --> E[Pull category requirements]
-  E --> F{Exception needs judgment?}
-  F -- Yes --> G[Focused human review]
-  G --> E
-  F -- No --> H[Create unpublished offer]
-  H --> I[Preflight and immutable manifest]
-  I --> J[Final human approval]
-  J --> K[Publish and reconcile]
-```
-
-## Evidence, not adjectives
-
-Three final, private Production reconciliation reports recorded **148 individual listing results**: 74, 16, and 58 respectively. Each report recorded unique offer and listing identities, zero final exceptions, and zero recorded manifest differences. The raw operational reports remain private; the public account is summarized in [Production Validation](docs/PRODUCTION_VALIDATION.md).
+1. Groups related photos into proposed items and keeps thumbnails visible during review.
+2. Records seller-confirmed facts separately from generated copy.
+3. Drafts titles, descriptions, and item specifics from the available evidence.
+4. Validates the eBay leaf category and retrieves allowed conditions and required item specifics.
+5. Creates an unpublished offer, checks it against eBay’s records, and saves the exact version for approval.
+6. Publishes after seller approval and verifies the resulting live listing against the approved record.
 
 ## Cost-aware AI design
 
-Live Wire treats intelligence cost as a product constraint:
+Local code and eBay APIs handle deterministic work such as state, categories, policies, uploads, approval records, and reconciliation. The workflow uses a lower-cost model for routine drafts, escalates complex image sets for explicit review, and reuses prior results when inputs are unchanged. [Read the cost-control decisions](docs/COST_CONTROL_V1.md).
 
-- Local code and eBay APIs handle deterministic work such as state, categories, policies, manifests, uploads, and reconciliation.
-- Luna is the routine listing-generation route.
-- Terra is an explicit enhanced-review exception for more complex image sets.
-- Sol is reserved for engineering and unusual high-risk work, not normal listing generation.
-- Cost Control v1 records model path, token usage, estimated cost, and saved-result reuse.
-- OpenRouter is evaluated as an optional, consented first-pass provider; it is not a default Production route.
-
-Read [Cost Control v1](docs/COST_CONTROL_V1.md) for the full decision record.
-
-## Portfolio guide
+## Project documentation
 
 - [Product case study](docs/PRODUCT_CASE_STUDY.md)
-- [Portfolio talk track](docs/PORTFOLIO_TALK_TRACK.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Production validation](docs/PRODUCTION_VALIDATION.md)
 - [Security and human review](docs/SECURITY_AND_HUMAN_REVIEW.md)
 - [Decision evidence](docs/DECISION_EVIDENCE.md)
+- [Portfolio talk track](docs/PORTFOLIO_TALK_TRACK.md)
 
-## Technology
+## Technology and local development
 
-- TypeScript, React, and Next.js-compatible routing
-- Vinext/Vite and Cloudflare Worker-compatible deployment
-- Cloudflare D1 and R2 for durable state and images
-- eBay OAuth, Account API, Inventory API, and Media API
-- OpenAI Responses API for image-aware listing generation
-- IndexedDB for device-local active-work continuity
+TypeScript, React, Next.js-compatible routing, Vinext/Vite, Cloudflare Workers, D1 and R2, eBay OAuth and marketplace APIs, OpenAI Responses API, and IndexedDB.
 
-## Safety and privacy
-
-Credentials are hosted runtime values and are never committed. Raw batch photos, rescue reports, tokens, and seller-specific operational artifacts are excluded from this public repository. Live publication requires a prepared offer, remote preflight, immutable manifest, and exact final approval.
-
-See [Security and Human Review](docs/SECURITY_AND_HUMAN_REVIEW.md) for boundaries and limitations.
-
-## Local development
-
-Requirements: Node.js 22.13+ and npm.
+Requires Node.js 22.13+ and npm.
 
 ```bash
 npm install
@@ -79,9 +40,4 @@ npm run dev
 npm test
 ```
 
-The hosted integration expects environment variables for eBay and OpenAI credentials. Do not add values to source files, screenshots, issues, or commits.
-
-## Status
-
-This is an active private Production application and a public portfolio repository. It demonstrates a real workflow and reconciled production results; it is not presented as a multi-tenant commercial product or a guarantee that an AI can identify every collectible without seller review.
-
+The hosted eBay and OpenAI integrations use runtime credentials. The live application is a private, owner-operated tool. This public repository includes the code and an aggregate validation summary. Operational records and seller data are kept private.
