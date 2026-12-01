@@ -8,8 +8,8 @@ test("public portfolio documents are readable, linked, and avoid private artifac
   const files=await Promise.all(docs.map(file=>readFile(new URL(`../${file}`,import.meta.url),"utf8")));
   const joined=files.join("\n");
   assert.doesNotMatch(joined,/â€”|â€œ|â€|rÃ©sumÃ©/);
-  assert.match(files[0],/Cost Control v1/);
-  assert.match(files[0],/Production Validation/);
+  assert.match(files[0],/cost-control decisions/);
+  assert.match(files[0],/production validation/);
   assert.match(joined,/148 individual/);
   assert.match(joined,/OpenRouter.*not.*default Production route/is);
   assert.doesNotMatch(joined,/\b(?:offerId|listingId|accessToken|refreshToken|clientSecret)\b/);
