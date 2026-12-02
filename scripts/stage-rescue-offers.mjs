@@ -2,9 +2,9 @@
 import {readFile,writeFile,mkdir} from "node:fs/promises";
 import {extname,join,resolve} from "node:path";
 import {loadAccessToken,defaultCredentialPath} from "../lib/rescue-auth.mjs";
-import {hash,stableJson} from "../lib/rescue-core.mjs";
+import {hash} from "../lib/rescue-core.mjs";
 import {atomicJson,event,readJson} from "../lib/rescue-files.mjs";
-import {uploadImage,readOffersBySku} from "../lib/rescue-production.mjs";
+import {uploadImage} from "../lib/rescue-production.mjs";
 import {compareOfferSnapshot,createOrRecoverUnpublishedOffer,readOfferSnapshot} from "../lib/rescue-offers.mjs";
 
 const args=Object.fromEntries(process.argv.slice(2).map(x=>x.split("=")).filter(x=>x.length===2).map(([k,...v])=>[k.replace(/^--/,""),v.join("=")]));
