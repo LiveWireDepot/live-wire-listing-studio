@@ -14,7 +14,7 @@ test("existing unpublished offer is recovered without mutation",async()=>{
   assert.equal(result.state,"RECOVERED");assert.equal(writes,0);
 });
 test("ambiguous create response reconciles before any retry",async()=>{
-  let queries=0,posts=0;const fetchImpl=async(url,init={})=>{
+  let queries=0,posts=0;const fetchImpl=async(url)=>{
     if(url.includes("offer?sku")){queries++;return response({offers:queries===1?[]:[{offerId:"o1",sku:"SKU-1",marketplaceId:"EBAY_US",format:"FIXED_PRICE"}]})}
     if(url.endsWith("/offer")){posts++;return response({message:"timeout"},503)}
     return response({});
@@ -34,7 +34,7 @@ test("canary publish requires the exact sealed manifest hash",async()=>{
   await assert.rejects(()=>publishCanaryOffer({token:"t",manifestHash:"sealed",approvedHash:"wrong",sku:"SKU-1",offerId:"o1",fetchImpl:async()=>response({})}),/approval hash/);
 });
 test("ambiguous canary publish reconciles live before any retry",async()=>{
-  let reads=0,posts=0;const fetchImpl=async(url,init={})=>{
+  let reads=0,posts=0;const fetchImpl=async(url)=>{
     if(url.includes("offer?sku")){reads++;return response({offers:[{offerId:"o1",sku:"SKU-1",marketplaceId:"EBAY_US",format:"FIXED_PRICE",...(reads>1?{listing:{listingId:"l1"}}:{})}]})}
     if(url.endsWith("/publish")){posts++;return response({message:"timeout"},503)}
     throw new Error(url);
