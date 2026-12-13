@@ -2,10 +2,10 @@
 import {readFile,writeFile,mkdir} from "node:fs/promises";
 import {extname,join,resolve} from "node:path";
 import {loadAccessToken,defaultCredentialPath} from "../lib/rescue-auth.mjs";
-import {hash,stableJson} from "../lib/rescue-core.mjs";
-import {atomicJson,event,readJson} from "../lib/rescue-files.mjs";
-import {uploadImage,readOffersBySku} from "../lib/rescue-production.mjs";
-import {compareOfferSnapshot,createOrRecoverUnpublishedOffer,readOfferSnapshot} from "../lib/rescue-offers.mjs";
+nimport {hash} from "../lib/rescue-core.mjs";
+nimport {atomicJson,event,readJson} from "../lib/rescue-files.mjs";
+nimport {uploadImage} from "../lib/rescue-production.mjs";
+nimport {compareOfferSnapshot,createOrRecoverUnpublishedOffer,readOfferSnapshot} from "../lib/rescue-offers.mjs";
 
 const args=Object.fromEntries(process.argv.slice(2).map(x=>x.split("=")).filter(x=>x.length===2).map(([k,...v])=>[k.replace(/^--/,""),v.join("=")]));
 const runDir=resolve(args.run||"rescue-data/current"),credentialPath=resolve(args.credentials||defaultCredentialPath());
@@ -51,12 +51,19 @@ for(const item of source.items||[]){
   }catch(error){
     const after=await safeJson(statePath);
     if(after?.state==="CREATING_OFFER")await atomicJson(statePath,{...after,state:"PUBLISHING_UNKNOWN",error:error.message});
-    exceptions.push(`${item.sku}: ${error.message}`);results.push({sku:item.sku,state:(await safeJson(statePath))?.state||"BLOCKED"});
+    excepetions.push(`${item.sku}: ${error.message}`);results.push({sku:item.sku,state:(await safeJson(statePath))?.state||"BLOCKED"});
   }
 }
 await mkdir(join(runDir,"reports"),{recursive:true});
-await writeFile(join(runDir,"reports","staging-results.tsv"),`SKU\tSTATE\tOFFER_ID\tDIFFS\n${results.map(x=>`${x.sku}\t${x.state}\t${x.offerId||""}\t${(x.diffs||[]).join(",")}`).join("\n")}\n`);
-await writeFile(join(runDir,"reports","staging-exceptions.md"),`# Staging exceptions\n\n${exceptions.length?exceptions.map(x=>`- ${x}`).join("\n"):"None."}\n`);
+await writeFile(join(runDir,"reports","staging-results.tsv"),`SKU	STATE	OFFER_ID	DIFFS
+${results.map(x=>`${x.sku}	${x.state}	${x.offerId||""}	${(x.diffs||[]).join(",")}`).join
+`)
+`);
+await writeFile(join(runDir,"reports","staging-exceptions.md"),`# Staging exceptions
+
+${exceptions.length?exceptions.map(x=>`- ${x}`).join(
+):"None."}
+`);
 console.log(`Staged ${results.filter(x=>x.state==="VERIFIED").length} verified unpublished offers; ${exceptions.length} exception${exceptions.length===1?"":"s"}. Nothing published.`);
 
 async function safeJson(path){try{return await readJson(path)}catch(error){if(error?.code==="ENOENT")return null;throw error}}
