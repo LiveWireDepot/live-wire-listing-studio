@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import {createHash} from "node:crypto";
 import {copyFile,mkdir,readFile,readdir,writeFile} from "node:fs/promises";
-import {basename,join,resolve} from "node:path";
+import {join,resolve} from "node:path";
 
 const [runArg,photosArg]=process.argv.slice(2);
 if(!runArg||!photosArg)throw new Error("Usage: node scripts/materialize-rescue-source.mjs <run-directory> <photo-directory>");
