@@ -26,7 +26,6 @@ Local code and eBay APIs handle deterministic work such as state, categories, po
 - [Production validation](docs/PRODUCTION_VALIDATION.md)
 - [Security and human review](docs/SECURITY_AND_HUMAN_REVIEW.md)
 - [Decision evidence](docs/DECISION_EVIDENCE.md)
-- [Portfolio talk track](docs/PORTFOLIO_TALK_TRACK.md)
 
 ## Technology and local development
 

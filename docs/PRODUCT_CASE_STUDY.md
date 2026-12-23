@@ -70,5 +70,5 @@ The production system is intentionally gated. A batch result is not considered s
 - Balancing quality, throughput, privacy, and unit economics.
 - Directing AI-assisted engineering with concrete acceptance criteria and iterative testing.
 
-For inspection paths, see [Decision Evidence](DECISION_EVIDENCE.md). For a concise interview version, see [Portfolio Talk Track](PORTFOLIO_TALK_TRACK.md).
+For inspection paths, see [Decision Evidence](DECISION_EVIDENCE.md).
 
