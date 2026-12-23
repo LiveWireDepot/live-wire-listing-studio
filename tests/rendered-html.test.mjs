@@ -124,7 +124,8 @@ test("answers eBay deletion endpoint challenges and removes persisted authorizat
   assert.match(route,/challengeResponse/);
   assert.match(route,/MARKETPLACE_ACCOUNT_DELETION/);
   assert.match(route,/x-ebay-signature/);
-  assert.match(route,/DELETE FROM ebay_connections/);
+  assert.match(route,/await verifyNotification\(body,signature,config\)/);
+  assert.match(route,/namesSeller\(payload\.notification\.data,seller\)\)await getD1\(\)\.prepare\("DELETE FROM ebay_connections WHERE environment=\?"\)/);
   assert.match(route,/status:204/);
 });
 test("uses saved account defaults and bounded parallel generation",async()=>{

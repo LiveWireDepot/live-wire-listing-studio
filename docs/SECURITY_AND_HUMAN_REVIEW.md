@@ -38,3 +38,6 @@ OpenAI generation is used for structured draft content. Optional OpenRouter expe
 - This owner-operated build is not yet a multi-tenant commercial service.
 - The public validation summary is aggregate evidence; raw operational records remain private.
 
+## eBay account deletion notices
+
+eBay signs each notice it sends. The app checks that signature against eBay's published key before acting, and it removes the saved connection only when the notice names the connected seller. Set `EBAY_SELLER_USER_ID` to the seller's eBay username or user ID (separate several with commas). Without it, notices are acknowledged and nothing is deleted.
